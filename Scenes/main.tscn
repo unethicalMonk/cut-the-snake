@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cgps7xkn4pmri"]
+
+[ext_resource type="Script" uid="uid://cluw25y3o1x08" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://dqs3nmvgyyr64" path="res://Assets/GUI/Button.png" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://dbsnpes18703" path="res://Scenes/pause_button.gd" id="5_21xkr"]
+[ext_resource type="PackedScene" uid="uid://21vt2s0ui5d" path="res://Scenes/GUI/pause_menu.tscn" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://cwpfeag6cke31" path="res://Scripts/hud.gd" id="6_6bp64"]
+[ext_resource type="PackedScene" uid="uid://ee1ej7ylnuhq" path="res://Scenes/GUI/level_select.tscn" id="7_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://bjx1qrbue62kq" path="res://Scenes/GUI/level_completed.tscn" id="8_hptm8"]
+[ext_resource type="PackedScene" uid="uid://2bqcuyurm0s3" path="res://Scenes/GUI/level_failed.tscn" id="9_d1ilt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kry3j"]
+atlas = ExtResource("4_jjvhh")
+region = Rect2(197, 2280, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjvhh"]
+atlas = ExtResource("4_jjvhh")
+region = Rect2(606, 2280, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21xkr"]
+atlas = ExtResource("4_jjvhh")
+region = Rect2(401, 2280, 181, 189)
+
+[node name="Main" type="Node" unique_id=1143763854]
+script = ExtResource("1_bo1nx")
+
+[node name="CurrentLevelContainer" type="Node2D" parent="." unique_id=1220824996]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=553949560]
+script = ExtResource("6_6bp64")
+
+[node name="StarLabel" type="Label" parent="HUD" unique_id=1881968714]
+unique_name_in_owner = true
+z_index = 5
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -248.0
+offset_top = 32.0
+offset_right = -134.0
+offset_bottom = 77.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "Stars: 0"
+
+[node name="PauseButton" type="TextureButton" parent="HUD" unique_id=47260919]
+process_mode = 3
+z_index = 5
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 144.0
+offset_bottom = 104.0
+texture_normal = SubResource("AtlasTexture_kry3j")
+texture_pressed = SubResource("AtlasTexture_jjvhh")
+texture_hover = SubResource("AtlasTexture_21xkr")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("5_21xkr")
+
+[node name="PauseMenu" parent="." unique_id=2033865342 instance=ExtResource("5_kry3j")]
+visible = false
+z_index = 20
+
+[node name="LevelSelect" parent="." unique_id=1244404692 instance=ExtResource("7_ynf5e")]
+visible = false
+z_index = 20
+
+[node name="LevelCompleted" parent="." unique_id=741384237 instance=ExtResource("8_hptm8")]
+process_mode = 2
+visible = false
+z_index = 20
+
+[node name="LevelFailed" parent="." unique_id=1209296905 instance=ExtResource("9_d1ilt")]
+process_mode = 2
+visible = false
+z_index = 20
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1246022470]
+position = Vector2(576, 325)
+
+[connection signal="pressed" from="HUD/PauseButton" to="HUD/PauseButton" method="_on_pressed"]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cwocw2ygr3d4o"]
+
+[ext_resource type="Script" uid="uid://dmrooyatcfdev" path="res://Scripts/body_segment.gd" id="1_5gnxe"]
+
+[sub_resource type="Gradient" id="Gradient_g2m50"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.14316678, 1, 0.029999971, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5gnxe"]
+gradient = SubResource("Gradient_g2m50")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2m50"]
+size = Vector2(32, 32)
+
+[node name="BodySegment" type="Area2D" unique_id=501536963 groups=["snake_segment"]]
+z_index = 5
+script = ExtResource("1_5gnxe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1817798745]
+texture = SubResource("GradientTexture2D_5gnxe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=390948833]
+shape = SubResource("RectangleShape2D_g2m50")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

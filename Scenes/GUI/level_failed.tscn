@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://2bqcuyurm0s3"]
+
+[ext_resource type="Texture2D" uid="uid://d0lwy1nsp8als" path="res://Assets/GUI/Window.png" id="1_ib3rj"]
+[ext_resource type="Script" uid="uid://d26gj7e0ggoyw" path="res://Scenes/GUI/level_failed.gd" id="1_sxkng"]
+[ext_resource type="FontFile" uid="uid://dw5ejonofwuxc" path="res://Assets/GUI/LilitaOne-Regular.ttf" id="2_sxkng"]
+[ext_resource type="Texture2D" uid="uid://dqs3nmvgyyr64" path="res://Assets/GUI/Button.png" id="3_hbx01"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uphif"]
+atlas = ExtResource("1_ib3rj")
+region = Rect2(1871, 2113, 769, 532)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt30v"]
+atlas = ExtResource("3_hbx01")
+region = Rect2(2148, 1408, 181, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ib3rj"]
+atlas = ExtResource("3_hbx01")
+region = Rect2(2557, 1408, 181, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxkng"]
+atlas = ExtResource("3_hbx01")
+region = Rect2(2352, 1408, 181, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32d78"]
+atlas = ExtResource("3_hbx01")
+region = Rect2(3093, 1190, 181, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbx01"]
+atlas = ExtResource("3_hbx01")
+region = Rect2(3502, 1190, 181, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7y36"]
+atlas = ExtResource("3_hbx01")
+region = Rect2(3297, 1190, 181, 190)
+
+[node name="Level_Failed" type="Control" unique_id=1209296905]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sxkng")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1927120030]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = -235.5
+offset_right = 312.0
+offset_bottom = 235.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_uphif")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Background" unique_id=1971640847]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -152.0
+offset_top = 87.5
+offset_right = 149.0
+offset_bottom = 172.5
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.84, 0.63615996, 0.3696, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("2_sxkng")
+theme_override_font_sizes/font_size = 73
+text = "You Died XD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background" unique_id=1253671011]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.59800005
+anchor_right = 0.5
+anchor_bottom = 0.59800005
+offset_left = -175.0
+offset_top = -74.15802
+offset_right = 175.0
+offset_bottom = 73.84198
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 73
+
+[node name="ExitBtn" type="TextureButton" parent="Background/HBoxContainer" unique_id=159264224]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_jt30v")
+texture_pressed = SubResource("AtlasTexture_ib3rj")
+texture_hover = SubResource("AtlasTexture_sxkng")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RestartBtn" type="TextureButton" parent="Background/HBoxContainer" unique_id=790309346]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_32d78")
+texture_pressed = SubResource("AtlasTexture_hbx01")
+texture_hover = SubResource("AtlasTexture_x7y36")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="Background/HBoxContainer/ExitBtn" to="." method="_on_exit_btn_pressed"]
+[connection signal="pressed" from="Background/HBoxContainer/RestartBtn" to="." method="_on_restart_btn_pressed"]

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dho0ti5v8qyvb"]
+
+[ext_resource type="Script" uid="uid://cltkcgy6gqmvi" path="res://Scripts/enemy_snake.gd" id="1_kpfjr"]
+[ext_resource type="PackedScene" uid="uid://cwocw2ygr3d4o" path="res://Scenes/body_segment.tscn" id="2_ur5ln"]
+[ext_resource type="Script" uid="uid://bbpqysxl14pag" path="res://Scripts/head.gd" id="2_yu0wn"]
+
+[sub_resource type="Gradient" id="Gradient_hghv2"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1f0kj"]
+gradient = SubResource("Gradient_hghv2")
+width = 32
+height = 32
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yu0wn"]
+radius = 16.03122
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ur5ln"]
+radius = 18.027756
+
+[node name="EnemySnake" type="Node2D" unique_id=110946673 groups=["enemy"]]
+script = ExtResource("1_kpfjr")
+body_segment = ExtResource("2_ur5ln")
+
+[node name="Head" type="CharacterBody2D" parent="." unique_id=1190199208]
+motion_mode = 1
+script = ExtResource("2_yu0wn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Head" unique_id=793996824]
+texture = SubResource("GradientTexture2D_1f0kj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head" unique_id=1577537628]
+shape = SubResource("CircleShape2D_yu0wn")
+debug_color = Color(0.14999998, 0.7025001, 1, 0.6392157)
+
+[node name="AttackArea" type="Area2D" parent="Head" unique_id=655249698]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head/AttackArea" unique_id=732919662]
+shape = SubResource("CircleShape2D_ur5ln")
+
+[connection signal="input_event" from="Head" to="Head" method="_on_input_event"]
+[connection signal="area_entered" from="Head/AttackArea" to="." method="_on_attack_area_area_entered"]
+[connection signal="body_entered" from="Head/AttackArea" to="." method="_on_attack_area_body_entered"]

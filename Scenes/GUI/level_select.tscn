@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://ee1ej7ylnuhq"]
+
+[ext_resource type="Texture2D" uid="uid://jch66cnvy7c5" path="res://Assets/GUI/BG.png" id="1_5f4ct"]
+[ext_resource type="Script" uid="uid://dpd1eu6niac3y" path="res://Scenes/GUI/level_select.gd" id="1_nhxuw"]
+[ext_resource type="Texture2D" uid="uid://d0lwy1nsp8als" path="res://Assets/GUI/Window.png" id="2_nhxuw"]
+[ext_resource type="Texture2D" uid="uid://dqs3nmvgyyr64" path="res://Assets/GUI/Button.png" id="3_qvejn"]
+[ext_resource type="PackedScene" uid="uid://dtqium8p6s07t" path="res://Scenes/GUI/grid_container.tscn" id="4_dv388"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqung"]
+atlas = ExtResource("2_nhxuw")
+region = Rect2(1057, 162, 926, 741)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtice"]
+atlas = ExtResource("2_nhxuw")
+region = Rect2(1339, 65, 325, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pj3rg"]
+atlas = ExtResource("3_qvejn")
+region = Rect2(197, 2716, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejyr5"]
+atlas = ExtResource("3_qvejn")
+region = Rect2(197, 2498, 181, 189)
+
+[node name="LevelSelect" type="Control" unique_id=1244404692]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nhxuw")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1837763405]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5f4ct")
+expand_mode = 1
+
+[node name="LevelMenu" type="TextureRect" parent="." unique_id=1022654992]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -331.5
+offset_top = -276.0
+offset_right = 331.5
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_uqung")
+expand_mode = 1
+
+[node name="Title" type="TextureRect" parent="LevelMenu" unique_id=421195571]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 16.0
+offset_right = 144.0
+offset_bottom = 72.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_dtice")
+expand_mode = 1
+
+[node name="BackButton" type="TextureButton" parent="LevelMenu" unique_id=2071742677]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -52.5
+offset_top = -36.0
+offset_right = 42.5
+offset_bottom = 52.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_pj3rg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ClipControl" type="Control" parent="LevelMenu" unique_id=1512832470]
+clip_contents = true
+custom_minimum_size = Vector2(528, 296)
+layout_mode = 1
+anchor_left = 0.09
+anchor_top = 0.275
+anchor_right = 0.88600004
+anchor_bottom = 0.81200004
+offset_left = -0.17000198
+offset_top = 0.19999695
+offset_right = 0.081970215
+offset_bottom = -0.22402954
+
+[node name="GridHBox" type="HBoxContainer" parent="LevelMenu/ClipControl" unique_id=890682857]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(528, 296)
+layout_mode = 0
+offset_right = 1060.0
+offset_bottom = 296.0
+
+[node name="GridContainer" parent="LevelMenu/ClipControl/GridHBox" unique_id=1043623346 instance=ExtResource("4_dv388")]
+layout_mode = 2
+
+[node name="GridContainer2" parent="LevelMenu/ClipControl/GridHBox" unique_id=20035934 instance=ExtResource("4_dv388")]
+layout_mode = 2
+
+[node name="GridContainer3" parent="LevelMenu/ClipControl/GridHBox" unique_id=1233954347 instance=ExtResource("4_dv388")]
+layout_mode = 2
+
+[node name="NextButton" type="TextureButton" parent="LevelMenu" unique_id=2125149887]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -36.0
+offset_right = 35.5
+offset_bottom = 52.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_ejyr5")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="LevelMenu/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="LevelMenu/NextButton" to="." method="_on_next_button_pressed"]

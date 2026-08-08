@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dtqium8p6s07t"]
+
+[ext_resource type="PackedScene" uid="uid://bm60vlypvfk67" path="res://Scenes/GUI/level_button.tscn" id="1_bvhax"]
+
+[node name="GridContainer" type="GridContainer" unique_id=1043623346]
+custom_minimum_size = Vector2(528, 296)
+offset_right = 528.0
+offset_bottom = 296.0
+columns = 5
+
+[node name="LevelButton" parent="." unique_id=1460907363 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton2" parent="." unique_id=1830910424 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton3" parent="." unique_id=686265547 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton4" parent="." unique_id=1744686205 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton5" parent="." unique_id=1165604473 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton6" parent="." unique_id=1389256292 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton7" parent="." unique_id=985445284 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton8" parent="." unique_id=838412931 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton9" parent="." unique_id=279130023 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton10" parent="." unique_id=582379375 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton11" parent="." unique_id=2095203311 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton12" parent="." unique_id=1510955429 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton13" parent="." unique_id=107998136 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton14" parent="." unique_id=504271242 instance=ExtResource("1_bvhax")]
+layout_mode = 2
+
+[node name="LevelButton15" parent="." unique_id=708116683 instance=ExtResource("1_bvhax")]
+layout_mode = 2

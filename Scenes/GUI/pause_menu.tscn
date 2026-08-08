@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://21vt2s0ui5d"]
+
+[ext_resource type="Texture2D" uid="uid://d0lwy1nsp8als" path="res://Assets/GUI/Window.png" id="1_ceptl"]
+[ext_resource type="Script" uid="uid://bxnc4wffdqhk2" path="res://Scenes/GUI/pause_menu.gd" id="1_o572i"]
+[ext_resource type="Texture2D" uid="uid://dqs3nmvgyyr64" path="res://Assets/GUI/Button.png" id="2_o572i"]
+[ext_resource type="FontFile" uid="uid://dw5ejonofwuxc" path="res://Assets/GUI/LilitaOne-Regular.ttf" id="3_tjfu5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8nr0"]
+atlas = ExtResource("1_ceptl")
+region = Rect2(599, 1117, 450, 630)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xiio"]
+atlas = ExtResource("1_ceptl")
+region = Rect2(737, 1044, 174, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqck2"]
+atlas = ExtResource("2_o572i")
+region = Rect2(173, 433, 425, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h2mv"]
+atlas = ExtResource("2_o572i")
+region = Rect2(1085, 433, 426, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceptl"]
+atlas = ExtResource("2_o572i")
+region = Rect2(629, 433, 425, 189)
+
+[node name="PauseMenu" type="Control" unique_id=2033865342]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o572i")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1885975851]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30600002
+anchor_top = 0.086
+anchor_right = 0.694
+anchor_bottom = 0.91400003
+offset_left = -0.5120239
+offset_top = 0.27199936
+offset_right = 0.5119629
+offset_bottom = -0.2720337
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_b8nr0")
+expand_mode = 1
+
+[node name="Title" type="TextureRect" parent="Background" unique_id=42767441]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -78.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 64.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_6xiio")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResumeBtn" type="TextureButton" parent="Background" unique_id=1420821625]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.32200003
+anchor_right = 0.5
+anchor_bottom = 0.32200003
+offset_left = -120.0
+offset_top = -47.98401
+offset_right = 120.0
+offset_bottom = 56.01599
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_kqck2")
+texture_pressed = SubResource("AtlasTexture_6h2mv")
+texture_hover = SubResource("AtlasTexture_ceptl")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Background/ResumeBtn" unique_id=2070763073]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -40.608
+offset_right = 97.0
+offset_bottom = 23.391998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.6901961, 0.8627451, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_tjfu5")
+theme_override_font_sizes/font_size = 53
+text = "resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartBtn" type="TextureButton" parent="Background" unique_id=1653000589]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.52500004
+anchor_right = 0.5
+anchor_bottom = 0.52500004
+offset_left = -120.0
+offset_top = -41.400024
+offset_right = 120.0
+offset_bottom = 62.599976
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_kqck2")
+texture_pressed = SubResource("AtlasTexture_6h2mv")
+texture_hover = SubResource("AtlasTexture_ceptl")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Background/RestartBtn" unique_id=56489345]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -40.608
+offset_right = 97.0
+offset_bottom = 23.391998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.6901961, 0.8627451, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_tjfu5")
+theme_override_font_sizes/font_size = 53
+text = "restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitBtn" type="TextureButton" parent="Background" unique_id=604724726]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.754
+anchor_right = 0.5
+anchor_bottom = 0.754
+offset_left = -120.0
+offset_top = -51.888
+offset_right = 120.0
+offset_bottom = 52.112
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_kqck2")
+texture_pressed = SubResource("AtlasTexture_6h2mv")
+texture_hover = SubResource("AtlasTexture_ceptl")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Background/ExitBtn" unique_id=538077852]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -40.608
+offset_right = 97.0
+offset_bottom = 23.391998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.6901961, 0.8627451, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_tjfu5")
+theme_override_font_sizes/font_size = 53
+text = "exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Background/ResumeBtn" to="." method="_on_resume_btn_pressed"]
+[connection signal="pressed" from="Background/RestartBtn" to="." method="_on_restart_btn_pressed"]
+[connection signal="pressed" from="Background/ExitBtn" to="." method="_on_exit_btn_pressed"]
